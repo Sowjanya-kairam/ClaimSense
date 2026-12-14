@@ -18,13 +18,13 @@ load_dotenv()  # Load environment variables from .env file
 OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4.1-mini")  # Default to gpt-4.1-mini if not set
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "text-embedding-3-small")  # Default to text-embedding-3-small if not set
 
-#price per 1 million tokens in USD:(input, output, embedding)
-PRICES_USD_PER_1M={
-    "gpt-4.1-mini": (0.0015, 0.002, 0.0004),
-    "gpt-4o-mini": (0.0015, 0.002, 0.0004),
-    "gpt-4.1": (0.003, 0.004, 0.0004),
-    "gpt-4o": (0.003, 0.004, 0.0004),
-    "text-embedding-3-small": (0.0004, 0.0004, 0.0004),
+#price per 1 million tokens in USD:(input, output, cached input) for each model. These are used to calculate the cost of processing each claim.
+PRICES_USD_PER_1M = {
+    "gpt-4.1-mini":           (0.40, 1.60, 0.10),
+    "gpt-4o-mini":            (0.15, 0.60, 0.075),
+    "gpt-4.1":                (2.00, 8.00, 0.50),
+    "gpt-4o":                 (2.50, 10.00, 1.25),
+    "text-embedding-3-small": (0.02, 0.00, 0.00),
 }
 
 USD_TO_INR = float(os.getenv("USD_TO_INR", 92))  # Default to 92 if not set
