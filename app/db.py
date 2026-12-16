@@ -112,8 +112,8 @@ def save_claim(claim_id: str, **fields) -> None:
         if existing:
             # Update existing claim
             set_clause = ", ".join(f"{k} = ?" for k in fields.keys())
-            values = list(fields.values()) + [claim_id]
-            conn.execute(f"UPDATE claims SET {set_clause}, updated_at = ? WHERE claim_id = ?", (*values, now(), claim_id))
+            values = list(fields.values())+ [now(), claim_id]
+            conn.execute(f"UPDATE claims SET {set_clause}, updated_at = ? WHERE claim_id = ?", values)
         else:
             # Insert new claim
             columns = ", ".join(fields.keys())
@@ -128,7 +128,7 @@ def get_claim(claim_id: str) -> dict | None:
         if not row:
             return None
         claim_data = dict(row) 
-        claim_data['details'] = json.loads(claim_data.pop('details_json') or {})
+        claim_data['details'] = json.loads(claim_data.pop('details_json') or "{}")
         return claim_data
 
 def list_claims(status: str | None = None) -> list[dict]:

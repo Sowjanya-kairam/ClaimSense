@@ -20,7 +20,7 @@ class ClaimForm(BaseModel):
     information_date: str = Field(description="The date when the information was provided in YYYY-MM-DD format.")   
     driver_name: str = Field(description="The name of the driver at the time of accident.")
     driver_license_no: str = Field(description="The driver's license number.")
-    license_valid_till: str = Field(description="The date until which the driver's license is valid in YYYY-MM-DD format.")
+    licence_valid_till: str = Field(description="The date until which the driver's license is valid in YYYY-MM-DD format.")
     vehicle_use_at_time: str = Field(description="The purpose for which the vehicle was being used at the time of the accident in claimant's statement.")
     accident_description: str = Field(description="The description of the accident as provided by the claimant.")   
     damaged_areas:list[str] = Field(description="The list of damaged areas of the vehicle as provided by the claimant.")    

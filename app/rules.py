@@ -108,7 +108,7 @@ def assess_amount(items:list[dict],policy:dict, loss_date_str:str)->dict:
         elif item['category'] == 'metal':
             rate = metal_deprication_rate(veh_age_in_months=vechicle_age_in_months)
         else :
-            rate =CATEGORY_DEPRECATION(item['category'])
+            rate =CATEGORY_DEPRECATION.get(item['category'])
         deprecation = round(item['amount']*rate, 2)
         lines.append({**item, 
                      "deprecation_rate" : rate, 

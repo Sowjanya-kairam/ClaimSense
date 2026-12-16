@@ -33,7 +33,7 @@ Rules:
 
 def check_coverage(extracted: dict) -> tuple[dict, list[dict], list[dict]]:
     """Returns (coverage_decision, retrieved_clauses, usages)."""
-    form, survey, fir = extracted["claim_form"], extracted["survey"], extracted["fir"]
+    form, survey, fir = extracted["claim_form"], extracted["survey_report"], extracted["fir"]
 
     # The facts that decide coverage: what happened, how the car was used, what the surveyor and police saw.
     facts = {

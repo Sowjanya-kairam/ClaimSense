@@ -44,7 +44,7 @@ def get_index() -> tuple[list[dict], np.ndarray]:
     config.POLICY_INDEX_PATH.write_text(json.dumps({
         "wording_hash": wording_hash, "model": config.EMBEDDING_MODEL,
         "clauses": clauses, "vectors": vectors.tolist()}))
-    print(f"Built policy index: {len(clauses)} clauses, {usage['input_tokens']} tokens, Rs.{usage['cost_inr']}")
+    print(f"Built policy index: {len(clauses)} clauses, {usage['input_tokens']} tokens, Rs.{usage['total_cost']}")
     _index_cache = (clauses, vectors)
     return _index_cache
 

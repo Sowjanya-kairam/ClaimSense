@@ -69,7 +69,7 @@ def intake(state: ClaimState)-> dict:
     """LLM read every pdf into typed json"""
     extracted, usages = extract_documents(state["docs_dir"])
     db.add_audit(state["claim_id"],"intake","agent",{"document_read": [k for k,v in extracted.items() if v],
-                                                     "policy_number":extracted["claimform"]["policy_number"]})
+                                                     "policy_number":extracted["claim_form"]["policy_number"]})
     return {"extracted": extracted, "llm_usage": usages}
 
 def  policy_check(state: ClaimState)->dict:
@@ -173,7 +173,7 @@ def after_route(state: ClaimState) -> str:
     return "finalize" if state["route"] == "AUTO_APPROVE" else "human_review"
 
 def build_graph()->StateGraph:
-    graph = StateGraph()
+    graph = StateGraph(ClaimState)
 
     graph.add_node("intake", intake)
     graph.add_node("policy_check", policy_check)
@@ -192,7 +192,7 @@ def build_graph()->StateGraph:
     graph.add_edge("fraud_check", "route_claim")
     graph.add_conditional_edges("route_claim", after_route,["human_review","finalize"])
     graph.add_edge("human_review","finalize")
-    graph.add_edge("finalize","END")
+    graph.add_edge("finalize",END)
 
     return graph
 

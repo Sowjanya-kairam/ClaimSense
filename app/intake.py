@@ -5,7 +5,7 @@ Document Intake. Reads the claim pdfs and returns them into clean, typed json.
 
 from pathlib import Path
 from app import llm
-from llm import parse, pdf_part, text_part
+# from llm import parse, pdf_part 
 
 from app.schemas import ClaimForm, SurveyReport, FirReport
 
@@ -50,7 +50,7 @@ def extract_documents(docs_dir: Path) -> tuple[dict, list[dict]]:
         parsed, usage = llm.parse(
             step=f"intake: {key}",
             instructions =COMMON_RULES + "\n" + extra,
-            content = [pdf_part(path)],
+            content = [llm.pdf_part(path)],
             schema = schema
         )
         extracted[key] = parsed.model_dump()

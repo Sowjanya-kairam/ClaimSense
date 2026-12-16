@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 data/checkpoints.db
 data/uploads/
+data/sample_claims/
 data/policy_index.json
 evals/results_*.csv
 deploy/terraform/.terraform/

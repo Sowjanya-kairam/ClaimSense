@@ -82,11 +82,12 @@ def write(step:str, instructions:str, text:str)->tuple[str, dict]:
 
 def embed(step:str, text:list[str])->tuple[list[float], dict]:
     """Return the embedding of the text using the Embeddings API and usage info."""
-    model = config.OPENAI_EMBEDDING_MODEL
+    model = config.EMBEDDING_MODEL
     response = client().embeddings.create(
         model=model,
         input=text,
     )
     vectors = np.array([item.embedding for item in response.data],dtype=np.float32).tolist()
+    vectors /= np.linalg.norm(vectors, axis=1, keepdims=True)
     usage = _usage(step, model, response.usage.total_tokens, 0)
     return vectors, usage
