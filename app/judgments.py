@@ -1,7 +1,5 @@
 """
-ClaimSense — Agentic Motor Insurance Claims Processor
-Author : Shivank Agrawal
-File   : app/judgments.py
+
 Purpose: The three places where we NEED an LLM's judgment (reading meaning, not computing numbers):
            1. check_coverage    -> is this loss excluded by the policy wording?  (RAG + structured output)
            2. check_consistency -> does the claimant's story match the surveyor / police?
@@ -122,7 +120,7 @@ Return an empty list if the documents agree.
 
 
 def check_consistency(extracted: dict) -> tuple[list[dict], dict]:
-    form, survey, fir = extracted["claim_form"], extracted["survey"], extracted["fir"]
+    form, survey, fir = extracted["claim_form"], extracted["survey_report"], extracted["fir"]
     payload = {
         "CLAIMANT (claim form)": {"story": form["accident_description"], "damaged_areas": form["damaged_areas"]},
         "SURVEYOR (independent inspection)": {"damaged_areas": survey["damaged_areas"],

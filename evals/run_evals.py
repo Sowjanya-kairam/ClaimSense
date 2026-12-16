@@ -41,7 +41,7 @@ def main() -> None:
             "is_fraud": label["is_fraud"] == "True", "flagged_siu": claim["route"] == "SIU_INVESTIGATION",
             "expected_payable": expected_payable, "got_payable": got_payable,
             "payable_ok": None if expected_payable is None else (got_payable is not None and abs(got_payable - expected_payable) <= 1),
-            "fraud_score": claim["fraud_score"], "cost_inr": claim["details"].get("cost_inr", 0),
+            "fraud_score": claim["fraud_score"], "total_cost": claim["details"].get("total_cost", 0),
             "seconds": round(seconds, 1), "error": claim["error"] or "",
         }
         rows.append(row)
@@ -49,7 +49,7 @@ def main() -> None:
         payable = f"{expected_payable or 0:.0f}/{got_payable or 0:.0f}" if expected_payable else "-"
         print(f"{row['claim_id']:<9} {row['expected_route']:<18} {mark}{row['got_route']:<18} "
               f"{str(row['got_recommendation']):<8} {payable:<16} {str(row['fraud_score']):>5} "
-              f"{row['cost_inr']:>5.2f} {row['seconds']:>5}")
+              f"{row['total_cost']:>5.2f} {row['seconds']:>5}")
 
     n = len(rows)
     route_ok = sum(r["got_route"] == r["expected_route"] for r in rows)
@@ -68,7 +68,7 @@ def main() -> None:
     print(f"Fraud recall (SIU)       : {pct(true_pos, actual_fraud)}")
     print(f"Payable amount accuracy  : {pct(sum(r['payable_ok'] for r in payable_rows), len(payable_rows))}")
     print(f"Straight-through rate    : {pct(auto, n)}")
-    print(f"Avg cost per claim       : Rs.{sum(r['cost_inr'] for r in rows) / n:.2f}")
+    print(f"Avg cost per claim       : Rs.{sum(r['total_cost'] for r in rows) / n:.2f}")
     print(f"Avg latency per claim    : {sum(r['seconds'] for r in rows) / n:.1f} s")
     print(f"Failed claims            : {sum(bool(r['error']) for r in rows)}")
 

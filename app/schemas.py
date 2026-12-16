@@ -17,7 +17,7 @@ class ClaimForm(BaseModel):
     loss_date: str = Field(description="The date of the accident in YYYY-MM-DD format.")
     loss_time: str = Field(description="The time of the accident in 24h HH:MM format.")
     loss_location: str = Field(description="The location of the accident.")
-    information_date: str = Field(description="The date when the information was provided in YYYY-MM-DD format.")   
+    intimation_date: str = Field(description="The date when the information was provided in YYYY-MM-DD format.")   
     driver_name: str = Field(description="The name of the driver at the time of accident.")
     driver_license_no: str = Field(description="The driver's license number.")
     licence_valid_till: str = Field(description="The date until which the driver's license is valid in YYYY-MM-DD format.")

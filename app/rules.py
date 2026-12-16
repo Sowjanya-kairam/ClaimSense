@@ -26,7 +26,7 @@ FRAUD_POINTS = {
     "UNWITNESSED_NIGHT_ACCIDENT":10
 }
 
-INCONSISTENCY_POINTS = {"high":25, "medium":10, "low":5}
+INCONSISTENCY_POINTS = {"high":25, "medium":10, "low":0}
 
 #-----------------------------------------
 #Small Helpers
@@ -144,12 +144,13 @@ def assess_amount(items:list[dict],policy:dict, loss_date_str:str)->dict:
 #----------------------------------------
 #Fraud Score
 #----------------------------------------
-def fraud_score(policy:dict,
-                form:dict, survey: dict,
+def fraud_score(policy:dict | None,
+                form:dict, 
+                survey: dict,
                 fir: dict |None,
                 prior_claims_12m :int,
-                inconsistencies:list[dict],
                 garage:dict|None,
+                inconsistencies:list[dict]                
                 )->dict:
     """
     Adds up points for every red flag.
@@ -242,10 +243,10 @@ def decide_route(
     elif assessment and assessment["total_loss"]:
         route = "ADJUSTER_REVIEW"
         reasons.append("Constructive total loss (repair cost > 75% of IDV)")
-    elif assessment and assessment["payable"] > config.AUTO_APPROVE_LIMIT_INR:
+    elif assessment and assessment["payable"] > config.AUTO_APPROVAL_LIMIT_INR :
         route = "ADJUSTER_REVIEW"
         reasons.append(f"Payable Rs.{assessment['payable']:,} is above the auto-approve limit "
-                       f"Rs.{config.AUTO_APPROVE_LIMIT_INR:,}")
+                       f"Rs.{config.AUTO_APPROVAL_LIMIT_INR:,}")
     elif coverage and coverage["confidence"] != "high":
         route = "ADJUSTER_REVIEW"
         reasons.append(f"Coverage decision confidence is {coverage['confidence']}")

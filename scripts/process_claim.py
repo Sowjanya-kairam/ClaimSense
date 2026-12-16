@@ -22,7 +22,7 @@ def main(claim_ids: list[str]) -> None:
     for claim_id in claim_ids:
         print(f"\n=== {claim_id} ===")
         claim = process_claim(claim_id, sample_claim_dir(claim_id), verbose=True)
-        cost = claim["details"].get("cost_inr", 0)
+        cost = claim["details"].get("total_cost", 0)
         print(f"  -> status {claim['status']} | fraud score {claim['fraud_score']} | "
               f"{claim['details'].get('llm_calls', 0)} LLM calls | cost Rs.{cost:.2f}")
         if claim["letter"]:

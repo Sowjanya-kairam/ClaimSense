@@ -62,7 +62,7 @@ def snapshot(state: dict)->str:
         "human_decision": state.get("human_decision"),
         "llm_calls": len(usage),
         "tokens": sum(u["input_tokens"] + u["output_tokens"] for u in usage),
-        "cost_inr": round(sum(u["cost_inr"] for u in usage), 4),
+        "total_cost": round(sum(u["total_cost"] for u in usage), 4),
     }, default=str)
   
 def intake(state: ClaimState)-> dict:
@@ -90,7 +90,7 @@ def coverage_check(state: ClaimState) -> dict:
 
 def assess_amount(state: ClaimState) -> dict:
     """Python: depreciation, deductible, IDV cap, total loss -> payable amount."""
-    assessment = rules.assess_amount(state["extracted"]["survey"]["items"], state["policy"],
+    assessment = rules.assess_amount(state["extracted"]["survey_report"]["items"], state["policy"],
                                      state["extracted"]["claim_form"]["loss_date"])
     db.add_audit(state["claim_id"], "assess_amount", "agent",
                  {k: v for k, v in assessment.items() if k != "lines"})
@@ -103,7 +103,7 @@ def fraud_check(state: ClaimState) -> dict:
     form = extracted["claim_form"]
     inconsistencies, usage = check_consistency(extracted)
     prior_claims = db.count_prior_claims(policy["policy_number"], form["loss_date"]) if policy else 0
-    fraud = rules.fraud_score(policy, form, extracted["survey"], extracted["fir"], prior_claims,
+    fraud = rules.fraud_score(policy, form, extracted["survey_report"], extracted["fir"], prior_claims,
                               db.get_garage(form["garage_id"]), inconsistencies)
     fraud["inconsistencies"] = inconsistencies
     db.add_audit(state["claim_id"], "fraud_check", "agent", fraud)

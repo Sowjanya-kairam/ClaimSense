@@ -90,12 +90,14 @@ def get_policy(policy_number:str)->dict:
         row = conn.execute("SELECT * FROM policies WHERE policy_number = ?", (policy_number.strip(),)).fetchone()
         return dict(row) if row else None
 
-def count_per_claims(policy_number:str, before_date:str, months:int=12)->int:
+def count_prior_claims(policy_number:str, before_date:str, months:int=12)->int:
     """Count the number of prior claims for a policy within a specified time frame."""
     with connect() as conn:
-        row = conn.execute("SELECT COUNT(1) FROM prior_claims WHERE" 
-                            "policy_number = ? AND claim_date < ? AND claim_date >= date(?,?)"
-                            , (policy_number.strip(), before_date, before_date, f"-{months} months")).fetchone()
+         row = conn.execute(
+            "SELECT COUNT(*) FROM prior_claims WHERE policy_number = ? "
+            "AND claim_date < ? AND claim_date >= date(?, ?)",
+            (policy_number, before_date, before_date, f"-{months} months"),
+        ).fetchone()    
     return row[0] if row else 0
 
 def get_garage(garage_id:str)->dict|None:
