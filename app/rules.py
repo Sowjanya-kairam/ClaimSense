@@ -191,7 +191,7 @@ def fraud_score(policy:dict | None,
                                   f"{ratio:.0%} of surveyor's Rs.{surveyor_total:,.0f}")
 
     hour = int(form["loss_time"].split(":")[0])
-    if (hour >= 22 or hour < 5) and not form["fir_filed"] and not form["witness_available"]:
+    if (hour >= 22 or hour < 5) and not form["fir_filled"] and not form["witness_available"]:
         flag("UNWITNESSED_NIGHT_ACCIDENT", f"Accident at {form['loss_time']} with no FIR and no witness")
 
     for item in inconsistencies:
