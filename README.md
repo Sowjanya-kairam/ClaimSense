@@ -166,9 +166,3 @@ The label file is named `data/eval_labels.json`, but its contents are CSV and th
 - Claim PDFs and extracted details can contain personal information. The API and portal currently have no authentication or authorization; the portal's role selector is only a UI choice. Do not expose this demo publicly or use it with real claims without adding appropriate access controls, secure storage, and retention controls.
 - When LangSmith tracing is enabled, prompt and model-call data is sent to the configured LangSmith workspace.
 
-## Current limitations
-
-- Claim submission and human-review resumption are synchronous API operations; long-running requests can time out.
-- Upload validation checks the filename extension, but does not enforce a file-size limit or verify the PDF content.
-- Storage and graph checkpoints use local filesystem/SQLite paths, so this setup is not suitable for multiple API or worker instances.
-- The project has no automated test suite in the repository. `evals/run_evals.py` is an LLM evaluation, not a unit-test substitute.
