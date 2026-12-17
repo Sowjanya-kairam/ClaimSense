@@ -18,11 +18,12 @@ from openai import OpenAI
 from pydantic import BaseModel
 
 from app import config
+from langsmith.wrappers import wrap_openai
 
 @lru_cache(maxsize=1)
 def client() -> OpenAI:
     """Return a cached OpenAI client."""
-    return OpenAI()
+    return wrap_openai(OpenAI())
 
 
 def _usage(step:str, model:str, input_token_count:int, output_token_count:int) -> dict:

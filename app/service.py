@@ -57,7 +57,10 @@ def process_claim(claim_id: str, docs_dir: str | Path, verbose: bool = False) ->
     db.save_claim(claim_id, docs_dir=str(docs_dir), thread_id=thread_id, status="PROCESSING")
     db.add_audit(claim_id, "received", "agent", {"docs_dir": str(docs_dir)})
 
-    graph_config = {"configurable": {"thread_id": thread_id}}
+    graph_config = {
+        "configurable": {"thread_id": thread_id},
+        "metadata": {"claim_id": claim_id, "thread_id": thread_id}    
+    }
     try:
         for step in get_app().stream({"claim_id": claim_id, "docs_dir": str(docs_dir), "llm_usage": []},
                                      graph_config, stream_mode="updates"):
@@ -88,7 +91,8 @@ def review_claim(claim_id: str, review: ReviewDecision, verbose: bool = False) -
     if review.decision != claim["recommendation"] and not review.notes.strip():
         raise ValueError("Notes are required when overriding the AI recommendation")
 
-    graph_config = {"configurable": {"thread_id": claim["thread_id"]}}
+    graph_config = {"configurable": {"thread_id": claim["thread_id"]},
+        "metadata": {"claim_id": claim_id, "thread_id":  claim["thread_id"]}  }
     for step in get_app().stream(Command(resume=review.model_dump()), graph_config, stream_mode="updates"):
         for node, update in step.items():
             if verbose:
